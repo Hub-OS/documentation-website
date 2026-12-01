@@ -248,5 +248,5 @@ You can also look into a paid VPS, however that's a significantly more advanced 
   - Running the [playit program](https://playit.gg/download/) should guide you through creating an account and setting up an "Agent"
   - To forward Hub OS, you'll need to create a new tunnel.
     - Tunnel Type: `UDP`
-    - Description: `Hub OS server https://hubos.dev`
+    - Name / Game / Description: `Hub OS server https://hubos.dev`
     - Origin Port: `7370`
