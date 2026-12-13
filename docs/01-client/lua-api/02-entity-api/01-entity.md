@@ -463,11 +463,17 @@ Skips delete animations, marks the entity to be erased at the end of the frame.
 
 Clears `entity.on_delete_func` and calls `entity:delete()`
 
+Avoid calling this function if this entity was not created within your mod.
+Only entities with a non nil [:owner()](#entityowner) can be expected to support external deletions.
+
 Doesn't throw.
 
 ### `entity:delete()`
 
 Calls delete callbacks, the entity won't be truly deleted unleses `entity:erase()` is called.
+
+Avoid calling this function if this entity was not created within your mod.
+Only entities with a non nil [:owner()](#entityowner) can be expected to support external deletions.
 
 Ignored if `entity:delete()` was already called.
 
