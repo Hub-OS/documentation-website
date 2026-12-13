@@ -190,6 +190,7 @@ const COMPRESSED_VARIABLE_TYPES = [
       "category",
       "animation_path",
       "expr",
+      "event_name",
     ],
   },
   { type: "string[]", list: ["texture_paths", "tags"] },

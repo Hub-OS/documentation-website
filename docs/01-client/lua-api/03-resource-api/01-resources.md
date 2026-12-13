@@ -89,6 +89,22 @@ Stores a boolean, number, string, or nil.
 
 This value can be read from any mod through [Resources.get()](#resourcesgetkey)
 
+### `Resources.listen(event_name, function())`
+
+Creates a listener for any calls to [Resources.notify()](#resourceslistenevent_name-shared_data) with a matching event name.
+
+The callback can receive notifications from other mods.
+
+### `Resources.remove_listener(event_name, function())`
+
+Removes a listener for the specified event.
+
+### `Resources.notify(event_name)`
+
+Calls functions passed through [Resources.listen()](#resourceslistenevent_name-shared_data) with a matching event name.
+
+Other mods can react to this event.
+
 ## AudioBehavior
 
 ### `AudioBehavior.Default`
