@@ -91,17 +91,17 @@ Returns a number, represents the configured input delay for this player.
 
 Useful for timing based selection, most mods will not need to use this value.
 
-### `player:remember(key, number_or_string)`
+### `player:remember(key, memory)`
 
-Stores a value that can be read in future battles.
+Stores a boolean, number, or string that can be read in future battles.
 
 ### `player:recall(key)`
 
-Returns a number, string, or nil, store values with to [player:remember()](#playerrememberkey-number_or_string)
+Returns a boolean, number, string, or nil. Store values with [player:remember()](#playerrememberkey-memory)
 
 ### `player:forget(key)`
 
-Clears a value stored through [player:remember()](#playerrememberkey-number_or_string)
+Clears a value stored through [player:remember()](#playerrememberkey-memory)
 
 ### `player:play_audio(path, audio_behavior?)`
 

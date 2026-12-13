@@ -79,6 +79,16 @@ Allows for spectator input to be read.
 
 Returns the namespace of the VM the calling mod is currently loaded in.
 
+### `Resources.get(key)`
+
+Returns a boolean, number, string, or nil. Store values with [Resources.set()](#resourcessetkey-shared_data)
+
+### `Resources.set(key, shared_data)`
+
+Stores a boolean, number, string, or nil.
+
+This value can be read from any mod through [Resources.get()](#resourcesgetkey)
+
 ## AudioBehavior
 
 ### `AudioBehavior.Default`

@@ -168,7 +168,7 @@ const COMPRESSED_VARIABLE_TYPES = [
       "chance",
     ],
   },
-  { type: "number|string", list: ["number_or_string"] },
+  { type: "boolean|number|string|nil", list: ["memory", "shared_data"] },
   {
     type: "string",
     list: [
