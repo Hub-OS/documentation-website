@@ -83,6 +83,8 @@ If the animation doesn't have a state matching the current emotion, it will rese
 
 Returns true if `input_query` matches the player's current input state.
 
+Doesn't throw.
+
 ### `player:input_delay()`
 
 Returns a number, represents the configured input delay for this player.
@@ -109,6 +111,8 @@ Clears a value stored through [player:remember()](#playerrememberkey-number_or_s
 Plays an audio file to only this player.
 
 See [Resources.play_audio()](/client/lua-api/resource-api/resources#resourcesplay_audiopath-audio_behavior) for playing audio for all players.
+
+Doesn't throw.
 
 ### `player:set_fully_charged_color(color)`
 
@@ -341,6 +345,8 @@ Returns a new [PlayerForm](#playerform).
 ### `player:deactivate_form()`
 
 Deactivates the player's active form or does nothing.
+
+Doesn't throw.
 
 ### `player:get_augment(package_id)`
 

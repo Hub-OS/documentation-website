@@ -220,7 +220,11 @@ function outputFunctionDefinition(
   // inject comment
   output.push(...stringToCommentList(section.body));
 
-  if (table_name != original_table_name && table_name == "Entity") {
+  if (
+    table_name != original_table_name &&
+    table_name == "Entity" &&
+    !section.body.includes("Doesn't throw")
+  ) {
     const table_url =
       config.url +
       "/client/lua-api/entity-api/" +

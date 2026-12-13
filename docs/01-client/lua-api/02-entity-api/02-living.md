@@ -75,9 +75,13 @@ Returns true if an [IntangibleRule](/client/lua-api/defense-api/intangible-rule)
 
 Removes the first defense with the matching priority and calls its [replace callback](/client/lua-api/defense-api/defense-rule#defense_ruleon_replace_func--function).
 
+Doesn't throw.
+
 ### `living:has_defense(defense_priority)`
 
 Returns true if the entity has a defense rule with a matching priority.
+
+Doesn't throw.
 
 ### `living:add_aux_prop(aux_prop)`
 

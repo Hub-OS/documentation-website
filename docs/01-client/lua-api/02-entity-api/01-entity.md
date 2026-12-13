@@ -6,6 +6,8 @@ Most of these functions will throw if the entity has been erased. `entity:will_e
 
 Returns the id for the entity.
 
+Doesn't throw.
+
 ### `entity:name()`
 
 Returns the displayed name for the entity.
@@ -377,6 +379,8 @@ Note: During time freeze, Actions that freeze time skip to the front of the line
 
 Ends and deletes synchronous and pending actions.
 
+Doesn't throw.
+
 ### `entity:can_move_to(tile?)`
 
 Returns true if the entity can move to the target tile.
@@ -413,6 +417,8 @@ Queues a movement with the same animation and timing as one caused by player inp
 
 Cancels non-drag movement.
 
+Doesn't throw.
+
 ### `entity:is_moving()`
 
 Returns true if the entity is moving.
@@ -443,9 +449,13 @@ Calls [entity:on_idle_func()](#entityon_idle_func--functionself)
 
 Returns true if the entity has been marked for deletion, or has been erased.
 
+Doesn't throw.
+
 ### `entity:will_erase_eof()`
 
 Returns true if the entity will be completely deleted at the end of the frame, or already has been erased.
+
+Doesn't throw.
 
 ### `entity:erase()`
 
@@ -453,11 +463,15 @@ Skips delete animations, marks the entity to be erased at the end of the frame.
 
 Clears `entity.on_delete_func` and calls `entity:delete()`
 
+Doesn't throw.
+
 ### `entity:delete()`
 
 Calls delete callbacks, the entity won't be truly deleted unleses `entity:erase()` is called.
 
 Ignored if `entity:delete()` was already called.
+
+Doesn't throw.
 
 ### `entity:default_player_delete()`
 
@@ -465,11 +479,15 @@ Calls `entity:delete()`, then plays an animation.
 
 Calls `entity:erase()` at the end of the animation.
 
+Doesn't throw.
+
 ### `entity:default_character_delete()`
 
 Calls `entity:delete()`, then plays an animation.
 
 Calls `entity:erase()` at the end of the animation.
+
+Doesn't throw.
 
 ### `entity:on_delete(function(entity))`
 
