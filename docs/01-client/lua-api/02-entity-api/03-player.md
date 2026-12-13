@@ -126,6 +126,18 @@ This table represents the offset for the attack charge animation.
 
 Sets the offset for the attack charge animation.
 
+### `player:set_charge_resources(texture_path, animation_path)`
+
+Sets the charge texture and animation for charging an attack.
+
+Your animation file should contain a `CHARGING` and `CHARGED` state.
+
+### `player:set_card_charge_resources(texture_path, animation_path)`
+
+Sets the charge texture and animation for charging a card.
+
+Your animation file should contain a `CHARGING` and `CHARGED` state.
+
 ### `player:charge_progress()`
 
 Returns a number in the range `[0, 1]`
@@ -325,6 +337,10 @@ Can be used up to five times before throwing.
 ### `player:create_hidden_form()`
 
 Returns a new [PlayerForm](#playerform).
+
+### `player:deactivate_form()`
+
+Deactivates the player's active form or does nothing.
 
 ### `player:get_augment(package_id)`
 

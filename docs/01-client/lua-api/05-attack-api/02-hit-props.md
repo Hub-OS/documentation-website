@@ -98,6 +98,10 @@ Returns a number, representing all of the hit flags of statuses that have `block
 
 Returns a number, representing all of the hit flags of statuses that have `ailment` set to true.
 
+### `Hit.icon_texture(hit_flag)`
+
+Returns a string, usable anywhere a texture is needed.
+
 ## Element
 
 - `Element.None`
