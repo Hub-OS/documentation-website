@@ -945,6 +945,8 @@ TurnGauge = {}
 Buster = {}
 
 --- Returns the id for the entity.
+--- 
+--- Doesn't throw.
 ---@return EntityId
 function Entity:id() end
 
@@ -1323,6 +1325,8 @@ function Entity:set_frozen(bool) end
 function Entity:queue_action(action) end
 
 --- Ends and deletes synchronous and pending actions.
+--- 
+--- Doesn't throw.
 function Entity:cancel_actions() end
 
 --- Returns true if the entity can move to the target tile.
@@ -1365,6 +1369,8 @@ function Entity:queue_movement(movement) end
 function Entity:queue_default_player_movement(tile) end
 
 --- Cancels non-drag movement.
+--- 
+--- Doesn't throw.
 function Entity:cancel_movement() end
 
 --- Returns true if the entity is moving.
@@ -1393,31 +1399,49 @@ function Entity:is_dragged() end
 function Entity:set_idle() end
 
 --- Returns true if the entity has been marked for deletion, or has been erased.
+--- 
+--- Doesn't throw.
 ---@return boolean
 function Entity:deleted() end
 
 --- Returns true if the entity will be completely deleted at the end of the frame, or already has been erased.
+--- 
+--- Doesn't throw.
 ---@return boolean
 function Entity:will_erase_eof() end
 
 --- Skips delete animations, marks the entity to be erased at the end of the frame.
 --- 
 --- Clears `entity.on_delete_func` and calls `entity:delete()`
+--- 
+--- Avoid calling this function if this entity was not created within your mod.
+--- Only entities with a non nil [:owner()](https://docs.hubos.dev/client/lua-api/entity-api/entity#entityowner) can be expected to support external deletions.
+--- 
+--- Doesn't throw.
 function Entity:erase() end
 
 --- Calls delete callbacks, the entity won't be truly deleted unleses `entity:erase()` is called.
 --- 
+--- Avoid calling this function if this entity was not created within your mod.
+--- Only entities with a non nil [:owner()](https://docs.hubos.dev/client/lua-api/entity-api/entity#entityowner) can be expected to support external deletions.
+--- 
 --- Ignored if `entity:delete()` was already called.
+--- 
+--- Doesn't throw.
 function Entity:delete() end
 
 --- Calls `entity:delete()`, then plays an animation.
 --- 
 --- Calls `entity:erase()` at the end of the animation.
+--- 
+--- Doesn't throw.
 function Entity:default_player_delete() end
 
 --- Calls `entity:delete()`, then plays an animation.
 --- 
 --- Calls `entity:erase()` at the end of the animation.
+--- 
+--- Doesn't throw.
 function Entity:default_character_delete() end
 
 --- Adds a callback listener for entity deletion.
@@ -1543,14 +1567,14 @@ function Entity:add_defense_rule(defense_rule) end
 function Entity:remove_defense_rule(defense_rule) end
 
 --- Removes the first defense with the matching priority and calls its [replace callback](https://docs.hubos.dev/client/lua-api/defense-api/defense-rule#defense_ruleon_replace_func--function).
----
---- Throws if the Entity doesn't pass [Living.from()](https://docs.hubos.dev/client/lua-api/entity-api/living)
+--- 
+--- Doesn't throw.
 ---@param defense_priority DefensePriority
 function Entity:remove_defense(defense_priority) end
 
 --- Returns true if the entity has a defense rule with a matching priority.
----
---- Throws if the Entity doesn't pass [Living.from()](https://docs.hubos.dev/client/lua-api/entity-api/living)
+--- 
+--- Doesn't throw.
 ---@param defense_priority DefensePriority
 ---@return boolean
 function Entity:has_defense(defense_priority) end
@@ -1743,8 +1767,8 @@ function Entity:load_emotions_animation(path) end
 ---     - `Ready`
 --- 
 --- Returns true if `input_query` matches the player's current input state.
----
---- Throws if the Entity doesn't pass [Player.from()](https://docs.hubos.dev/client/lua-api/entity-api/player)
+--- 
+--- Doesn't throw.
 ---@param input_query Input
 ---@return boolean
 function Entity:input_has(input_query) end
@@ -1757,21 +1781,21 @@ function Entity:input_has(input_query) end
 ---@return number
 function Entity:input_delay() end
 
---- Stores a value that can be read in future battles.
+--- Stores a boolean, number, or string that can be read in future battles.
 ---
 --- Throws if the Entity doesn't pass [Player.from()](https://docs.hubos.dev/client/lua-api/entity-api/player)
 ---@param key string
----@param number_or_string number|string
-function Entity:remember(key, number_or_string) end
+---@param memory boolean|number|string|nil
+function Entity:remember(key, memory) end
 
---- Returns a number, string, or nil, store values with to [player:remember()](https://docs.hubos.dev/client/lua-api/entity-api/player#playerrememberkey-number_or_string)
+--- Returns a boolean, number, string, or nil. Store values with [player:remember()](https://docs.hubos.dev/client/lua-api/entity-api/player#playerrememberkey-memory)
 ---
 --- Throws if the Entity doesn't pass [Player.from()](https://docs.hubos.dev/client/lua-api/entity-api/player)
 ---@param key string
----@return number|string|nil
+---@return boolean
 function Entity:recall(key) end
 
---- Clears a value stored through [player:remember()](https://docs.hubos.dev/client/lua-api/entity-api/player#playerrememberkey-number_or_string)
+--- Clears a value stored through [player:remember()](https://docs.hubos.dev/client/lua-api/entity-api/player#playerrememberkey-memory)
 ---
 --- Throws if the Entity doesn't pass [Player.from()](https://docs.hubos.dev/client/lua-api/entity-api/player)
 ---@param key string
@@ -1783,8 +1807,8 @@ function Entity:forget(key) end
 --- Plays an audio file to only this player.
 --- 
 --- See [Resources.play_audio()](https://docs.hubos.dev/client/lua-api/resource-api/resources#resourcesplay_audiopath-audio_behavior) for playing audio for all players.
----
---- Throws if the Entity doesn't pass [Player.from()](https://docs.hubos.dev/client/lua-api/entity-api/player)
+--- 
+--- Doesn't throw.
 ---@param path string
 ---@param audio_behavior? AudioBehavior
 function Entity:play_audio(path, audio_behavior) end
@@ -1811,6 +1835,24 @@ function Entity:charge_position() end
 ---@param x number
 ---@param y number
 function Entity:set_charge_position(x, y) end
+
+--- Sets the charge texture and animation for charging an attack.
+--- 
+--- Your animation file should contain a `CHARGING` and `CHARGED` state.
+---
+--- Throws if the Entity doesn't pass [Player.from()](https://docs.hubos.dev/client/lua-api/entity-api/player)
+---@param texture_path string
+---@param animation_path string
+function Entity:set_charge_resources(texture_path, animation_path) end
+
+--- Sets the charge texture and animation for charging a card.
+--- 
+--- Your animation file should contain a `CHARGING` and `CHARGED` state.
+---
+--- Throws if the Entity doesn't pass [Player.from()](https://docs.hubos.dev/client/lua-api/entity-api/player)
+---@param texture_path string
+---@param animation_path string
+function Entity:set_card_charge_resources(texture_path, animation_path) end
 
 --- Returns a number in the range `[0, 1]`
 ---
@@ -2092,6 +2134,11 @@ function Entity:create_form() end
 --- Throws if the Entity doesn't pass [Player.from()](https://docs.hubos.dev/client/lua-api/entity-api/player)
 ---@return PlayerForm
 function Entity:create_hidden_form() end
+
+--- Deactivates the player's active form or does nothing.
+--- 
+--- Doesn't throw.
+function Entity:deactivate_form() end
 
 --- Returns an [Augment](https://docs.hubos.dev/client/lua-api/entity-api/player#augment) or `nil` if the player doesn't have an augment with that `package_id`.
 ---
@@ -2768,6 +2815,36 @@ function Resources.input_has(player_index, input_query) end
 --- Returns the namespace of the VM the calling mod is currently loaded in.
 ---@return Namespace
 function Resources.namespace() end
+
+--- Returns a boolean, number, string, or nil. Store values with [Resources.set()](https://docs.hubos.dev/client/lua-api/resource-api/resources#resourcessetkey-shared_data)
+---@param key string
+---@return boolean
+function Resources.get(key) end
+
+--- Stores a boolean, number, string, or nil.
+--- 
+--- This value can be read from any mod through [Resources.get()](https://docs.hubos.dev/client/lua-api/resource-api/resources#resourcesgetkey)
+---@param key string
+---@param shared_data boolean|number|string|nil
+function Resources.set(key, shared_data) end
+
+--- Creates a listener for any calls to [Resources.notify()](https://docs.hubos.dev/client/lua-api/resource-api/resources#resourceslistenevent_name-shared_data) with a matching event name.
+--- 
+--- The callback can receive notifications from other mods.
+---@param event_name string
+---@param callback fun()
+function Resources.listen(event_name, callback) end
+
+--- Removes a listener for the specified event.
+---@param event_name string
+---@param callback fun()
+function Resources.remove_listener(event_name, callback) end
+
+--- Calls functions passed through [Resources.listen()](https://docs.hubos.dev/client/lua-api/resource-api/resources#resourceslistenevent_name-shared_data) with a matching event name.
+--- 
+--- Other mods can react to this event.
+---@param event_name string
+function Resources.notify(event_name) end
 
 --- Audio will play from the beginning (sample 0), looping back to `start_sample` when `end_sample` is reached.
 --- 
@@ -3988,6 +4065,11 @@ function Hit.mobility_blockers() end
 --- Returns a number, representing all of the hit flags of statuses that have `ailment` set to true.
 ---@return number
 function Hit.ailments() end
+
+--- Returns a string, usable anywhere a texture is needed.
+---@param hit_flag Hit
+---@return string
+function Hit.icon_texture(hit_flag) end
 
 --- Returns true if `element_a` is weak to `element_b`.
 ---@param element_a Element
