@@ -46,6 +46,10 @@ Causes `animation:update()` calls (including automatic calls) to be ignored.
 
 Unpauses the animation.
 
+### `animation:duration()`
+
+Returns the duration of the active animation.
+
 ### `animation:completed()`
 
 Returns true if the animation is complete.

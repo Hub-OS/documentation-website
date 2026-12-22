@@ -79,6 +79,18 @@ Returns `{ x: number, y: number }`, represents the parent relative offset.
 
 Sets the parent relative offset.
 
+### `sprite:set_crop(x, y, w, h)`
+
+Restricts the sprite to render only part of the texture.
+
+### `sprite:crop()`
+
+Returns `{ x: number, y: number, w: number, h: number }`.
+
+### `sprite:crop_multi()`
+
+Returns `number, number, number, number`.
+
 ### `sprite:origin_multi()`
 
 Returns `number, number`.

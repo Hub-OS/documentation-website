@@ -33,7 +33,7 @@ This only matters for entities that automatically reserve tiles by default, such
 
 Returns a new [ActionStep](#actionstep)
 
-### `action:create_attachment(point_name)`
+### `action:create_attachment(point_name?)`
 
 - `point_name`: string, name of a point in the animation to anchor the attachment to
 
@@ -103,7 +103,7 @@ Ignored on async actions when the entity regains control.
 
 ## Attachment
 
-### `attachment:create_attachment(point_name)`
+### `attachment:create_attachment(point_name?)`
 
 - `point_name`: string, name of a point in this attachment's animation to anchor the new attachment to
 
