@@ -120,6 +120,12 @@ Doesn't throw.
 
 Sets the color of the fully charged sprite.
 
+### `player:charge_position_multi()`
+
+Returns `number, number`.
+
+Represents the offset for the attack charge animation.
+
 ### `player:charge_position()`
 
 Returns `{ x: number, y: number }`.

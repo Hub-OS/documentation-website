@@ -128,6 +128,14 @@ const COMPRESSED_RETURN_TYPES = [
     type: "{ package_id?: string, code?: string }",
     list: ["Returns `{ package_id?: string, code?: string }`"],
   },
+  {
+    type: "boolean|number|string|nil",
+    list: ["Returns a boolean, number, string, or nil"],
+  },
+  {
+    type: "number, number",
+    list: ["Returns `number, number`"],
+  },
 ];
 
 const FLATTENED_RETURN_TYPES = COMPRESSED_RETURN_TYPES.flatMap(
@@ -136,6 +144,11 @@ const FLATTENED_RETURN_TYPES = COMPRESSED_RETURN_TYPES.flatMap(
       type,
       begins_with,
     })),
+);
+
+// prioritize longer matches
+FLATTENED_RETURN_TYPES.sort(
+  (a, b) => b.begins_with.length - a.begins_with.length,
 );
 
 export default function resolveReturnType(

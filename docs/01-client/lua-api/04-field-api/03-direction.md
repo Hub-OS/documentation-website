@@ -60,6 +60,15 @@ assert(Direction.join(Direction.UpLeft, Direction.Right) == Direction.Up)
 assert(Direction.join(Direction.Left, Direction.Right) == Direction.None)
 ```
 
+### `Direction.vector_multi(direction)`
+
+Returns `number, number`.
+
+```lua
+local x, y = Direction.vector_multi(Direction.UpLeft)
+assert(x == -1 and y == -1)
+```
+
 ### `Direction.vector(direction)`
 
 Returns `{ x: number, y: number }`.
@@ -67,6 +76,16 @@ Returns `{ x: number, y: number }`.
 ```lua
 local vector = Direction.vector(Direction.UpLeft)
 assert(vector.x == -1 and vector.y == -1)
+```
+
+### `Direction.unit_vector_multi(direction)`
+
+Returns `{ x: number, y: number }`.
+
+```lua
+local x, y = Direction.unit_vector(Direction.UpLeft)
+print(x) -- -0.707...
+print(y) -- -0.707...
 ```
 
 ### `Direction.unit_vector(direction)`

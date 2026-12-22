@@ -67,6 +67,10 @@ Returns an integer used for sorting during render.
 
 Used for sorting during render.
 
+### `sprite:offset_multi()`
+
+Returns `number, number`, represents the parent relative offset.
+
 ### `sprite:offset()`
 
 Returns `{ x: number, y: number }`, represents the parent relative offset.
@@ -74,6 +78,10 @@ Returns `{ x: number, y: number }`, represents the parent relative offset.
 ### `sprite:set_offset(x, y)`
 
 Sets the parent relative offset.
+
+### `sprite:origin_multi()`
+
+Returns `number, number`.
 
 ### `sprite:origin()`
 
@@ -83,6 +91,10 @@ Returns `{ x: number, y: number }`.
 
 Sets the origin, [Animations](/client/lua-api/resource-api/animation) will overwrite this value.
 
+### `sprite:scale_multi()`
+
+Returns `number, number`.
+
 ### `sprite:scale()`
 
 Returns `{ x: number, y: number }`.
@@ -90,6 +102,10 @@ Returns `{ x: number, y: number }`.
 ### `sprite:set_scale(x, y)`
 
 Sets the scale of the sprite.
+
+### `sprite:size_multi()`
+
+Returns `number, number`. Represents the size of the sprite. Scale is accounted.
 
 ### `sprite:size()`
 

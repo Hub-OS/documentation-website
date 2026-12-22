@@ -73,7 +73,7 @@ See [encounter:disconnect_input()](/client/lua-api/field-api/encounter#encounter
 
 Same as [player:input_has()](/client/lua-api/entity-api/player#playerinput_hasinput_query).
 
-Allows for spectator input to be read.
+Returns a boolean, Allows for spectator input to be read.
 
 ### `Resources.namespace()`
 

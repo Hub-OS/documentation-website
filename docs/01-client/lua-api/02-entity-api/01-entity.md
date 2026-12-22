@@ -157,6 +157,12 @@ Allows the entity to walk on Broken and PermaHole tiles.
 
 Automatically set for [Spells](/client/lua-api/entity-api/spell) and [Artifacts](/client/lua-api/entity-api/artifact).
 
+### `entity:movement_offset_multi()`
+
+Returns `number, number`.
+
+Represents the temporary offset applied to the entity by movement.
+
 ### `entity:movement_offset()`
 
 Returns `{ x: number, y: number }`.
@@ -166,6 +172,12 @@ This table represents the temporary offset applied to the entity by movement.
 ### `entity:set_movement_offset(x, y)`
 
 Overwrites the frame temporary movement offset.
+
+### `entity:offset_multi()`
+
+Returns `number, number`
+
+Same as `entity:sprite():offset_multi()`
 
 ### `entity:offset()`
 

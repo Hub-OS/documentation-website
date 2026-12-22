@@ -101,9 +101,19 @@ buster_animation:set_state("BUSTER", frame_data)
 
 Returns true if the current animation frame has a point with this name.
 
+### `animation:get_point_multi(name)`
+
+Returns `number, number`.
+
 ### `animation:get_point(name)`
 
 Returns `{ x: number, y: number }`.
+
+### `animation:relative_point_multi(name, origin_name?)`
+
+Calculates where a point is relative to the origin.
+
+Returns `number, number`.
 
 ### `animation:relative_point(name, origin_name?)`
 
