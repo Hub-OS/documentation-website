@@ -130,6 +130,8 @@ required_total = 30
 mega_limit = 5
 giga_limit = 1
 dark_limit = 3
+# excluding tag_limits will apply no restrictions on tags
+tag_limits = [{ tag = "APPLY_RUSH", limit = 1 }]
 
 [packages]
 # empty or excluded properties will allow all packages

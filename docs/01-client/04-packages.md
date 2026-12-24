@@ -188,6 +188,10 @@ skip_time_freeze_intro = false # optional, defaults to false
 prevent_freeze_counter = false # optional, defaults to false
 conceal = false # optional, defaults to false
 tags = ["NAVI"] # optional, list of strings, custom
+
+# optional, restricts how many chips with the associated tag can be in the folder
+tag_limits = [{ tag = "NAVI", limit = 1 }]
+
 # optional, used for PAs
 recipes = [
   { id = "BattleNetwork6.Class01.Standard.001", codes = ["A", "B", "C"] },
