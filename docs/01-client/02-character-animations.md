@@ -42,3 +42,6 @@ Common animation states used by the engine and card mods.
 - `SHIELD`
   - Optional, used by the [Shield Library](https://hubos.dev/mods/dev.konstinople.library.shield) to override the basic shield sprites if it exists.
   - The first animation frame should last 1-2 frames.
+- `CHARACTER_SHIELD_UP`
+  - Optional, used by the [Shield Library](https://hubos.dev/mods/dev.konstinople.library.shield) to override the basic shield sprites if it exists.
+  - Uses the animation file's timing, ends when the character is finished blocking.
