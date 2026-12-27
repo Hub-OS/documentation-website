@@ -78,6 +78,7 @@ encounters = [] # optional, list of package ids
 cards = [] # optional, list of package ids, must also depend on defining package
 characters = [] # optional, list of package ids
 libraries = [] # optional, list of package ids
+elements = [] # optional, list of package ids
 statuses = [] # optional, list of package ids
 tile_states = [] # optional, list of package ids
 ```
@@ -124,6 +125,7 @@ encounters = [] # optional, list of package ids
 cards = [] # optional, list of package ids, must also depend on defining package
 characters = [] # optional, list of package ids
 libraries = [] # optional, list of package ids
+elements = [] # optional, list of package ids
 statuses = [] # optional, list of package ids
 tile_states = [] # optional, list of package ids
 ```
@@ -219,6 +221,7 @@ encounters = [] # optional, list of package ids
 cards = [] # optional, list of package ids, must also depend on defining package
 characters = [] # optional, list of package ids
 libraries = [] # optional, list of package ids
+elements = [] # optional, list of package ids
 statuses = [] # optional, list of package ids
 tile_states = [] # optional, list of package ids
 ```
@@ -259,7 +262,7 @@ Expects a `package.toml` file
 ```toml
 [package]
 category = "library" # accepts "library" and "pack"
-id = "com.example.library" # must be unique
+id = "example.library" # must be unique
 past_ids = [] # optional, list of strings
 name = "Example Library"
 long_name = "Example Library" # optional, appears in search
@@ -278,6 +281,7 @@ encounters = [] # optional, list of package ids
 cards = [] # optional, list of package ids, must also depend on defining package
 characters = [] # optional, list of package ids
 libraries = [] # optional, list of package ids
+elements = [] # optional, list of package ids
 statuses = [] # optional, list of package ids
 tile_states = [] # optional, list of package ids
 players = [] # optional, list of package ids
@@ -291,6 +295,26 @@ May contain an `entry.lua` file.
 return "hello"
 ```
 
+## Elements
+
+Expects a `package.toml` file
+
+```toml
+[package]
+category = "element" # must match
+id = "example.elements.Ghost"
+past_ids = [] # optional, list of strings
+name = "Ghost"
+long_name = "Ghost Element" # optional, appears in search
+description = "" # optional
+long_description = "" # optional
+icon_texture_path = "icon.png"
+preview_texture_path = "preview.png" # optional
+element_name = "Ghost" # registers Element.Ghost
+strengths = ["Break"] # optional, the elements this element is strong against
+weaknesses = ["Aqua"] # optional, the elements this element is weak to
+```
+
 ## Statuses
 
 Expects a `package.toml` file
@@ -298,7 +322,7 @@ Expects a `package.toml` file
 ```toml
 [package]
 category = "status" # must match
-id = "com.BN6.Statuses.Bubble"
+id = "BattleNetwork6.Statuses.Bubble"
 past_ids = [] # optional, list of strings
 name = "Bubble Status"
 long_name = "Bubble Status" # optional, appears in search
@@ -326,6 +350,7 @@ encounters = [] # optional, list of package ids
 cards = [] # optional, list of package ids, must also depend on defining package
 characters = [] # optional, list of package ids
 libraries = [] # optional, list of package ids
+elements = [] # optional, list of package ids
 statuses = [] # optional, list of package ids
 tile_states = [] # optional, list of package ids
 ```
@@ -377,6 +402,7 @@ encounters = [] # optional, list of package ids
 cards = [] # optional, list of package ids, must also depend on defining package
 characters = [] # optional, list of package ids
 libraries = [] # optional, list of package ids
+elements = [] # optional, list of package ids
 statuses = [] # optional, list of package ids
 tile_states = [] # optional, list of package ids
 ```
@@ -453,6 +479,7 @@ encounters = [] # optional, list of package ids
 cards = [] # optional, list of package ids, must also depend on defining package
 characters = [] # optional, list of package ids
 libraries = [] # optional, list of package ids
+elements = [] # optional, list of package ids
 statuses = [] # optional, list of package ids
 tile_states = [] # optional, list of package ids
 ```
@@ -472,7 +499,7 @@ Expects a `package.toml` file
 ```toml
 [package]
 category = "resource" # must match
-id = "com.example.resource" # must be unique
+id = "example.resource" # must be unique
 past_ids = [] # optional, list of strings
 name = "Example Resource Package"
 long_name = "Example Resource Package" # optional, appears in search
