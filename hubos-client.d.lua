@@ -1104,6 +1104,12 @@ function Entity:ignoring_hole_tiles() end
 ---@param enabled? boolean
 function Entity:ignore_hole_tiles(enabled) end
 
+--- Returns `number, number`.
+--- 
+--- Represents the temporary offset applied to the entity by movement.
+---@return number, number
+function Entity:movement_offset_multi() end
+
 --- Returns `{ x: number, y: number }`.
 --- 
 --- This table represents the temporary offset applied to the entity by movement.
@@ -1114,6 +1120,12 @@ function Entity:movement_offset() end
 ---@param x number
 ---@param y number
 function Entity:set_movement_offset(x, y) end
+
+--- Returns `number, number`
+--- 
+--- Same as `entity:sprite():offset_multi()`
+---@return number, number
+function Entity:offset_multi() end
 
 --- Returns `{ x: number, y: number }`
 --- 
@@ -1792,7 +1804,7 @@ function Entity:remember(key, memory) end
 ---
 --- Throws if the Entity doesn't pass [Player.from()](https://docs.hubos.dev/client/lua-api/entity-api/player)
 ---@param key string
----@return boolean
+---@return boolean|number|string|nil
 function Entity:recall(key) end
 
 --- Clears a value stored through [player:remember()](https://docs.hubos.dev/client/lua-api/entity-api/player#playerrememberkey-memory)
@@ -1820,6 +1832,14 @@ function Entity:play_audio(path, audio_behavior) end
 --- Throws if the Entity doesn't pass [Player.from()](https://docs.hubos.dev/client/lua-api/entity-api/player)
 ---@param color Color
 function Entity:set_fully_charged_color(color) end
+
+--- Returns `number, number`.
+--- 
+--- Represents the offset for the attack charge animation.
+---
+--- Throws if the Entity doesn't pass [Player.from()](https://docs.hubos.dev/client/lua-api/entity-api/player)
+---@return number, number
+function Entity:charge_position_multi() end
 
 --- Returns `{ x: number, y: number }`.
 --- 
@@ -2807,9 +2827,10 @@ function Resources.is_input_connected(player_index) end
 
 --- Same as [player:input_has()](https://docs.hubos.dev/client/lua-api/entity-api/player#playerinput_hasinput_query).
 --- 
---- Allows for spectator input to be read.
+--- Returns a boolean, Allows for spectator input to be read.
 ---@param player_index number
 ---@param input_query Input
+---@return boolean
 function Resources.input_has(player_index, input_query) end
 
 --- Returns the namespace of the VM the calling mod is currently loaded in.
@@ -2818,7 +2839,7 @@ function Resources.namespace() end
 
 --- Returns a boolean, number, string, or nil. Store values with [Resources.set()](https://docs.hubos.dev/client/lua-api/resource-api/resources#resourcessetkey-shared_data)
 ---@param key string
----@return boolean
+---@return boolean|number|string|nil
 function Resources.get(key) end
 
 --- Stores a boolean, number, string, or nil.
@@ -2900,6 +2921,10 @@ function Animation:pause() end
 --- Unpauses the animation.
 function Animation:resume() end
 
+--- Returns the duration of the active animation.
+---@return Duration
+function Animation:duration() end
+
 --- Returns true if the animation is complete.
 ---@return boolean
 function Animation:completed() end
@@ -2958,10 +2983,23 @@ function Animation:set_state(state, frame_data) end
 ---@return boolean
 function Animation:has_point(name) end
 
+--- Returns `number, number`.
+---@param name string
+---@return number, number
+function Animation:get_point_multi(name) end
+
 --- Returns `{ x: number, y: number }`.
 ---@param name string
 ---@return { x: number, y: number }
 function Animation:get_point(name) end
+
+--- Calculates where a point is relative to the origin.
+--- 
+--- Returns `number, number`.
+---@param name string
+---@param origin_name? string
+---@return number, number
+function Animation:relative_point_multi(name, origin_name) end
 
 --- Calculates where a point is relative to the origin.
 --- 
@@ -3080,6 +3118,10 @@ function Sprite:layer() end
 ---@param layer number
 function Sprite:set_layer(layer) end
 
+--- Returns `number, number`, represents the parent relative offset.
+---@return number, number
+function Sprite:offset_multi() end
+
 --- Returns `{ x: number, y: number }`, represents the parent relative offset.
 ---@return { x: number, y: number }
 function Sprite:offset() end
@@ -3088,6 +3130,25 @@ function Sprite:offset() end
 ---@param x number
 ---@param y number
 function Sprite:set_offset(x, y) end
+
+--- Restricts the sprite to render only part of the texture.
+---@param x number
+---@param y number
+---@param w undefined
+---@param h undefined
+function Sprite:set_crop(x, y, w, h) end
+
+--- Returns `{ x: number, y: number, w: number, h: number }`.
+---@return { x: number, y: number, w: number, h: number }
+function Sprite:crop() end
+
+--- Returns `number, number, number, number`.
+---@return number, number, number, number
+function Sprite:crop_multi() end
+
+--- Returns `number, number`.
+---@return number, number
+function Sprite:origin_multi() end
 
 --- Returns `{ x: number, y: number }`.
 ---@return { x: number, y: number }
@@ -3098,6 +3159,10 @@ function Sprite:origin() end
 ---@param y number
 function Sprite:set_origin(x, y) end
 
+--- Returns `number, number`.
+---@return number, number
+function Sprite:scale_multi() end
+
 --- Returns `{ x: number, y: number }`.
 ---@return { x: number, y: number }
 function Sprite:scale() end
@@ -3106,6 +3171,10 @@ function Sprite:scale() end
 ---@param x number
 ---@param y number
 function Sprite:set_scale(x, y) end
+
+--- Returns `number, number`. Represents the size of the sprite. Scale is accounted.
+---@return number, number
+function Sprite:size_multi() end
 
 --- Returns `{ x: number, y: number }`. Represents the size of the sprite. Scale is accounted.
 ---@return { x: number, y: number }
@@ -3632,6 +3701,16 @@ function Direction.split(direction) end
 ---@return Direction
 function Direction.join(direction_a, direction_b) end
 
+--- Returns `number, number`.
+--- 
+--- ```lua
+--- local x, y = Direction.vector_multi(Direction.UpLeft)
+--- assert(x == -1 and y == -1)
+--- ```
+---@param direction Direction
+---@return number, number
+function Direction.vector_multi(direction) end
+
 --- Returns `{ x: number, y: number }`.
 --- 
 --- ```lua
@@ -3641,6 +3720,17 @@ function Direction.join(direction_a, direction_b) end
 ---@param direction Direction
 ---@return { x: number, y: number }
 function Direction.vector(direction) end
+
+--- Returns `{ x: number, y: number }`.
+--- 
+--- ```lua
+--- local x, y = Direction.unit_vector(Direction.UpLeft)
+--- print(x) -- -0.707...
+--- print(y) -- -0.707...
+--- ```
+---@param direction Direction
+---@return { x: number, y: number }
+function Direction.unit_vector_multi(direction) end
 
 --- Returns `{ x: number, y: number }`.
 --- 
@@ -3913,7 +4003,7 @@ function Action:create_step() end
 --- - `point_name`: string, name of a point in the animation to anchor the attachment to
 --- 
 --- Returns [Attachment](https://docs.hubos.dev/client/lua-api/attack-api/action#attachment)
----@param point_name string
+---@param point_name? string
 ---@return Attachment
 function Action:create_attachment(point_name) end
 
@@ -3960,7 +4050,7 @@ function Action:set_card_properties(card_properties) end
 --- - `point_name`: string, name of a point in this attachment's animation to anchor the new attachment to
 --- 
 --- Returns an Attachment
----@param point_name string
+---@param point_name? string
 ---@return Attachment
 function Attachment:create_attachment(point_name) end
 
